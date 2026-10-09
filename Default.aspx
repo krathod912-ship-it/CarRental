@@ -1,44 +1,84 @@
-﻿<%@ Page Title="Home Page" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="CarRental._Default" %>
+﻿<%@ Page Title="Home" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="CarRental._Default" %>
 
 <asp:Content ID="BodyContent" ContentPlaceHolderID="MainContent" runat="server">
 
-    <main>
-        <section class="row" aria-labelledby="aspnetTitle">
-            <h1 id="aspnetTitle">ASP.NET</h1>
-            <p class="lead">ASP.NET is a free web framework for building great Web sites and Web applications using HTML, CSS, and JavaScript.</p>
-            <p><a href="http://www.asp.net" class="btn btn-primary btn-md">Learn more &raquo;</a></p>
-        </section>
+    <!-- Main Hero Section -->
+    <section class="hero-section">
 
-        <div class="row">
-            <section class="col-md-4" aria-labelledby="gettingStartedTitle">
-                <h2 id="gettingStartedTitle">Getting started</h2>
+        <div class="hero-overlay">
+            <div class="hero-content">
+
+                <h1>Explore Gujarat with Confidence</h1>
+
                 <p>
-                    ASP.NET Web Forms lets you build dynamic websites using a familiar drag-and-drop, event-driven model.
-                A design surface and hundreds of controls and components let you rapidly build sophisticated, powerful UI-driven sites with data access.
+                    Premium car rentals with seamless booking, zero hidden fees,
+                    and unmatched reliability across the state.
                 </p>
-                <p>
-                    <a class="btn btn-default" href="https://go.microsoft.com/fwlink/?LinkId=301948">Learn more &raquo;</a>
-                </p>
-            </section>
-            <section class="col-md-4" aria-labelledby="librariesTitle">
-                <h2 id="librariesTitle">Get more libraries</h2>
-                <p>
-                    NuGet is a free Visual Studio extension that makes it easy to add, remove, and update libraries and tools in Visual Studio projects.
-                </p>
-                <p>
-                    <a class="btn btn-default" href="https://go.microsoft.com/fwlink/?LinkId=301949">Learn more &raquo;</a>
-                </p>
-            </section>
-            <section class="col-md-4" aria-labelledby="hostingTitle">
-                <h2 id="hostingTitle">Web Hosting</h2>
-                <p>
-                    You can easily find a web hosting company that offers the right mix of features and price for your applications.
-                </p>
-                <p>
-                    <a class="btn btn-default" href="https://go.microsoft.com/fwlink/?LinkId=301950">Learn more &raquo;</a>
-                </p>
-            </section>
+
+            </div>
         </div>
-    </main>
+
+        <!-- Car Search Form -->
+        <div class="search-container">
+
+            <div class="search-field">
+                <label for="city">City</label>
+                <select id="city" name="city">
+                    <option value="Ahmedabad">Ahmedabad</option>
+                    <option value="Rajkot">Rajkot</option>
+                    <option value="Surat">Surat</option>
+                    <option value="Vadodara">Vadodara</option>
+                    <option value="Gandhinagar">Gandhinagar</option>
+                </select>
+            </div>
+
+            <div class="search-field">
+                <label for="pickupDate">Pickup Date &amp; Time</label>
+                <input type="datetime-local" id="pickupDate" name="pickupDate" />
+            </div>
+
+            <div class="search-field">
+                <label for="returnDate">Return Date &amp; Time</label>
+                <input type="datetime-local" id="returnDate" name="returnDate" />
+            </div>
+
+            <div class="search-button-field">
+                <button type="button" class="search-cars-btn"
+                    onclick="searchCars()">
+                    Search Cars
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Space for future homepage sections -->
+    <section class="home-extra">
+    </section>
+
+    <script>
+        function searchCars() {
+            var city = document.getElementById("city").value;
+            var pickup = document.getElementById("pickupDate").value;
+            var returnDate = document.getElementById("returnDate").value;
+
+            if (!pickup || !returnDate) {
+                alert("Please select your pickup and return date and time.");
+                return;
+            }
+
+            if (new Date(returnDate) <= new Date(pickup)) {
+                alert("Return date and time must be after pickup.");
+                return;
+            }
+
+            var url = "Cars.aspx?city=" + encodeURIComponent(city)
+                + "&pickup=" + encodeURIComponent(pickup)
+                + "&return=" + encodeURIComponent(returnDate);
+
+            window.location.href = url;
+        }
+    </script>
 
 </asp:Content>
