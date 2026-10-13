@@ -204,10 +204,11 @@
                                 <div class="car-price">
                                     ₹2,500 <span>/day</span>
                                 </div>
-                                <button type="button" class="rent-btn"
-                                        onclick="rentCar('Hyundai Creta')">
-                                    Rent Now
-                                </button>
+                                
+<button type="button" class="rent-btn"
+        onclick="window.location.href='CarDetails.aspx?car=creta'">
+    Rent Now
+</button>
                             </div>
                         </div>
                     </article>
